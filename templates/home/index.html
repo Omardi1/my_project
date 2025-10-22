@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="fr">
+{% load static %}
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduPro - Plateforme E-learning Professionnelle</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lucide/0.263.1/umd/lucide.js"></script>
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="{% load static %}{% static 'favicon.ico' %}">
+
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        .floating-animation {
+            animation: float 6s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        .fade-in {
+            animation: fadeIn 0.8s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 flex items-center">
+                        <div class="w-8 h-8 bg-gradient-to-r from-purple-500 to-blue-500 rounded-lg flex items-center justify-center mr-3">
+                            <i data-lucide="graduation-cap" class="text-white w-5 h-5"></i>
+                        </div>
+                        <span class="font-bold text-xl text-gray-800">EduPro</span>
+                    </div>
+                </div>
+                
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="#" class="text-gray-700 hover:text-purple-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">Accueil</a>
+                        <a href="#" class="text-gray-700 hover:text-purple-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">Cours</a>
+                        <a href="#" class="text-gray-700 hover:text-purple-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">Catégories</a>
+                        <a href="#" class="text-gray-700 hover:text-purple-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">À propos</a>
+                    </div>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <button class="text-gray-700 hover:text-purple-600 transition-colors">
+                        <i data-lucide="search" class="w-5 h-5"></i>
+                    </button>
+                    <button class="bg-purple-600 text-white px-4 py-2 rounded-lg hover:bg-purple-700 transition-colors">
+                        Connexion
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="gradient-bg text-white py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="fade-in">
+                    <h1 class="text-5xl font-bold mb-6">
+                        Développez vos <span class="text-yellow-300">compétences</span> professionnelles
+                    </h1>
+                    <p class="text-xl mb-8 text-gray-200">
+                        Accédez à plus de 1000 cours en ligne créés par des experts. Apprenez à votre rythme et obtenez des certifications reconnues.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <button class="bg-yellow-400 text-gray-900 px-8 py-3 rounded-lg font-semibold hover:bg-yellow-300 transition-colors">
+                            Commencer maintenant
+                        </button>
+                        <button class="border-2 border-white text-white px-8 py-3 rounded-lg font-semibold hover:bg-white hover:text-gray-900 transition-colors">
+                            Parcourir les cours
+                        </button>
+                    </div>
+                </div>
+                <div class="floating-animation">
+                    <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border border-white/20">
+                        <div class="space-y-4">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-12 h-12 bg-yellow-400 rounded-full flex items-center justify-center">
+                                    <i data-lucide="play" class="text-gray-900 w-6 h-6"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-semibold">Cours vidéo interactifs</h3>
+                                    <p class="text-sm text-gray-300">Apprentissage immersif</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <div class="w-12 h-12 bg-blue-400 rounded-full flex items-center justify-center">
+                                    <i data-lucide="award" class="text-white w-6 h-6"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-semibold">Certifications reconnues</h3>
+                                    <p class="text-sm text-gray-300">Validez vos acquis</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <div class="w-12 h-12 bg-green-400 rounded-full flex items-center justify-center">
+                                    <i data-lucide="users" class="text-white w-6 h-6"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-semibold">Communauté d'apprenants</h3>
+                                    <p class="text-sm text-gray-300">Échangez et progressez</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                <div class="text-center">
+                    <div class="text-4xl font-bold text-purple-600 mb-2">1000+</div>
+                    <div class="text-gray-600">Cours disponibles</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-4xl font-bold text-purple-600 mb-2">50k+</div>
+                    <div class="text-gray-600">Étudiants actifs</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-4xl font-bold text-purple-600 mb-2">200+</div>
+                    <div class="text-gray-600">Instructeurs experts</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-4xl font-bold text-purple-600 mb-2">95%</div>
+                    <div class="text-gray-600">Taux de satisfaction</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Courses -->
+    <section class="py-16 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">Cours populaires</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">
+                    Découvrez nos formations les plus demandées, créées par des experts du secteur
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Course Card 1 -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=400&h=200&fit=crop" alt="Course" class="w-full h-48 object-cover">
+                        <div class="absolute top-4 left-4">
+                            <span class="bg-green-500 text-white px-2 py-1 rounded-full text-xs font-semibold">Gratuit</span>
+                        </div>
+                        <div class="absolute top-4 right-4">
+                            <span class="bg-blue-500 text-white px-2 py-1 rounded-full text-xs font-semibold">Débutant</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center mb-2">
+                            <span class="text-sm text-gray-500">Développement Web</span>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2">Introduction à HTML & CSS</h3>
+                        <p class="text-gray-600 mb-4">Apprenez les bases du développement web avec HTML et CSS. Créez votre première page web.</p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-4">
+                                <div class="flex items-center space-x-1">
+                                    <i data-lucide="clock" class="w-4 h-4 text-gray-500"></i>
+                                    <span class="text-sm text-gray-500">8h</span>
+                                </div>
+                                <div class="flex items-center space-x-1">
+                                    <i data-lucide="users" class="w-4 h-4 text-gray-500"></i>
+                                    <span class="text-sm text-gray-500">1.2k</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-1">
+                                <i data-lucide="star" class="w-4 h-4 text-yellow-500 fill-current"></i>
+                                <span class="text-sm font-semibold">4.8</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course Card 2 -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=400&h=200&fit=crop" alt="Course" class="w-full h-48 object-cover">
+                        <div class="absolute top-4 left-4">
+                            <span class="bg-purple-500 text-white px-2 py-1 rounded-full text-xs font-semibold">49€</span>
+                        </div>
+                        <div class="absolute top-4 right-4">
+                            <span class="bg-orange-500 text-white px-2 py-1 rounded-full text-xs font-semibold">Intermédiaire</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center mb-2">
+                            <span class="text-sm text-gray-500">Data Science</span>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2">Analyse de données avec Python</h3>
+                        <p class="text-gray-600 mb-4">Maîtrisez l'analyse de données avec Python, pandas et matplotlib pour des insights percutants.</p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-4">
+                                <div class="flex items-center space-x-1">
+                                    <i data-lucide="clock" class="w-4 h-4 text-gray-500"></i>
+                                    <span class="text-sm text-gray-500">12h</span>
+                                </div>
+                                <div class="flex items-center space-x-1">
+                                    <i data-lucide="users" class="w-4 h-4 text-gray-500"></i>
+                                    <span class="text-sm text-gray-500">856</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-1">
+                                <i data-lucide="star" class="w-4 h-4 text-yellow-500 fill-current"></i>
+                                <span class="text-sm font-semibold">4.9</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course Card 3 -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=400&h=200&fit=crop" alt="Course" class="w-full h-48 object-cover">
+                        <div class="absolute top-4 left-4">
+                            <span class="bg-purple-500 text-white px-2 py-1 rounded-full text-xs font-semibold">79€</span>
+                        </div>
+                        <div class="absolute top-4 right-4">
+                            <span class="bg-red-500 text-white px-2 py-1 rounded-full text-xs font-semibold">Avancé</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center mb-2">
+                            <span class="text-sm text-gray-500">Marketing Digital</span>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2">Stratégie Marketing Avancée</h3>
+                        <p class="text-gray-600 mb-4">Développez des stratégies marketing complètes pour booster votre présence digitale.</p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-4">
+                                <div class="flex items-center space-x-1">
+                                    <i data-lucide="clock" class="w-4 h-4 text-gray-500"></i>
+                                    <span class="text-sm text-gray-500">15h</span>
+                                </div>
+                                <div class="flex items-center space-x-1">
+                                    <i data-lucide="users" class="w-4 h-4 text-gray-500"></i>
+                                    <span class="text-sm text-gray-500">642</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-1">
+                                <i data-lucide="star" class="w-4 h-4 text-yellow-500 fill-current"></i>
+                                <span class="text-sm font-semibold">4.7</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <button class="bg-purple-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-purple-700 transition-colors">
+                    Voir tous les cours
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">Explorez par catégorie</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">
+                    Trouvez le domaine qui vous passionne parmi nos catégories spécialisées
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
+                <div class="text-center group cursor-pointer">
+                    <div class="w-20 h-20 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+                        <i data-lucide="code" class="text-white w-8 h-8"></i>
+                    </div>
+                    <h3 class="font-semibold text-gray-900">Développement</h3>
+                    <p class="text-sm text-gray-500">120 cours</p>
+                </div>
+                
+                <div class="text-center group cursor-pointer">
+                    <div class="w-20 h-20 bg-gradient-to-r from-green-500 to-blue-500 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+                        <i data-lucide="bar-chart" class="text-white w-8 h-8"></i>
+                    </div>
+                    <h3 class="font-semibold text-gray-900">Data Science</h3>
+                    <p class="text-sm text-gray-500">85 cours</p>
+                </div>
+                
+                <div class="text-center group cursor-pointer">
+                    <div class="w-20 h-20 bg-gradient-to-r from-yellow-500 to-orange-500 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+                        <i data-lucide="megaphone" class="text-white w-8 h-8"></i>
+                    </div>
+                    <h3 class="font-semibold text-gray-900">Marketing</h3>
+                    <p class="text-sm text-gray-500">65 cours</p>
+                </div>
+                
+                <div class="text-center group cursor-pointer">
+                    <div class="w-20 h-20 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+                        <i data-lucide="palette" class="text-white w-8 h-8"></i>
+                    </div>
+                    <h3 class="font-semibold text-gray-900">Design</h3>
+                    <p class="text-sm text-gray-500">78 cours</p>
+                </div>
+                
+                <div class="text-center group cursor-pointer">
+                    <div class="w-20 h-20 bg-gradient-to-r from-red-500 to-purple-500 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+                        <i data-lucide="briefcase" class="text-white w-8 h-8"></i>
+                    </div>
+                    <h3 class="font-semibold text-gray-900">Business</h3>
+                    <p class="text-sm text-gray-500">92 cours</p>
+                </div>
+                
+                <div class="text-center group cursor-pointer">
+                    <div class="w-20 h-20 bg-gradient-to-r from-indigo-500 to-blue-500 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+                        <i data-lucide="camera" class="text-white w-8 h-8"></i>
+                    </div>
+                    <h3 class="font-semibold text-gray-900">Photographie</h3>
+                    <p class="text-sm text-gray-500">43 cours</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center mb-4">
+                        <div class="w-8 h-8 bg-gradient-to-r from-purple-500 to-blue-500 rounded-lg flex items-center justify-center mr-3">
+                            <i data-lucide="graduation-cap" class="text-white w-5 h-5"></i>
+                        </div>
+                        <span class="font-bold text-xl">EduPro</span>
+                    </div>
+                    <p class="text-gray-400">La plateforme e-learning qui transforme votre potentiel en expertise.</p>
+                </div>
+                
+                <div>
+                    <h3 class="font-semibold mb-4">Liens utiles</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition-colors">À propos</a></li>
+                        <li><a href="{% url 'cours' %}" class="hover:text-white transition-colors">Cours</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Instructeurs</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Blog</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="font-semibold mb-4">Support</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition-colors">Centre d'aide</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Contact</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">FAQ</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Politique de confidentialité</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="font-semibold mb-4">Suivez-nous</h3>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i data-lucide="facebook" class="w-6 h-6"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i data-lucide="twitter" class="w-6 h-6"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i data-lucide="linkedin" class="w-6 h-6"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i data-lucide="instagram" class="w-6 h-6"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2025 EduPro. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+        
+        // Simple scroll animation
+        window.addEventListener('scroll', function() {
+            const elements = document.querySelectorAll('.fade-in');
+            elements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < window.innerHeight - elementVisible) {
+                    element.classList.add('fade-in');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
